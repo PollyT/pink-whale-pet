@@ -158,10 +158,27 @@ async function main() {
     await cdp.ready
     await cdp.send('Page.enable')
     await cdp.send('Runtime.enable')
-    const loaded = cdp.once('Page.loadEventFired')
     await cdp.send('Page.navigate', { url: pageUrl })
-    await loaded
-    await cdp.evaluate('typeof window.petNative === "object"')
+    // The load event can race with a previous about:blank target or fire
+    // before the local app.js has defined its bridge. Wait for the real state.
+    let bridgeReady = false
+    for (let attempt = 0; attempt < 100; attempt++) {
+      try {
+        const state = await cdp.evaluate(`({
+          href: location.href,
+          ready: document.readyState,
+          hasBridge: typeof window.petNative === 'object'
+        })`)
+        if (state.href === pageUrl && state.ready === 'complete' && state.hasBridge) {
+          bridgeReady = true
+          break
+        }
+      } catch (_error) {
+        // Navigation is still swapping the document.
+      }
+      await sleep(100)
+    }
+    assert(bridgeReady, 'the pet page finished loading and exposed window.petNative')
 
     const session = (status, patch = {}) => ({
       id: 'persistence-test',
