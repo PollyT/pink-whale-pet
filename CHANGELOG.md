@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.10.3 — 2026-12-31
+
+- Fixed the Windows window still widening while the character is dragged. `tickDrag` called `win.setPosition` every 8 ms even when the cursor was stationary; at 125% DPI that made Electron slowly grow the window width again. The live helper log recorded widths of 488 and 596 DIP after drags.
+- Dragging now moves the window with `win.setBounds({ x, y, width: BASE_WIDTH, height: currentHeight })`, so every movement reasserts the 432 DIP dock width. The 8 ms tick is a no-op while the cursor has not moved, and the width is pinned at drag start and drag end. Result-bubble height changes during a drag are preserved.
+- The width correction now logs the context (`drag started` / `drag ended` / `resize`) when an older wide window is snapped back.
+- Windows reports the 540 physical px window as 433 DIP at 125% scaling, so the drift guard allows a one-DIP rounding tolerance; real drift (488 / 596 DIP) is still corrected.
+- Restored positions are clamped to the display work area, so a drag that saved a negative Y while result bubbles were open no longer puts the compact dock partly above the screen.
+
 ## 0.10.2 — 2026-12-31
 
 - Fixed the Windows Electron helper slowly growing wider after repeated result-bubble resizes. `resizeWindow` reused `win.getBounds().width` on every height change; at 125% display scaling that width drifted from the designed 432 DIP until the live window reached about 560 DIP (700 physical px), leaving the left thought bubbles and right icon rail far from the centered pet.

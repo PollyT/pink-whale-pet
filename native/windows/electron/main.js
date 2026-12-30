@@ -49,6 +49,7 @@ let clickThrough = null
 let dragTimer = null
 let dragStartCursor = { x: 0, y: 0 }
 let dragStartBounds = { x: 0, y: 0, width: BASE_WIDTH, height: BASE_HEIGHT }
+let lastDragTarget = null
 let ipcServer = null
 let ipcSocket = null
 let ipcIncoming = ''
@@ -95,13 +96,19 @@ function readSavedPosition() {
   try {
     const saved = JSON.parse(fs.readFileSync(positionFile(), 'utf8'))
     if (!Number.isFinite(saved.x) || !Number.isFinite(saved.y)) return null
-    const visible = screen.getAllDisplays().some((display) => {
+    for (const display of screen.getAllDisplays()) {
       const area = display.workArea
       const overlapX = Math.min(saved.x + BASE_WIDTH, area.x + area.width) - Math.max(saved.x, area.x)
       const overlapY = Math.min(saved.y + BASE_HEIGHT, area.y + area.height) - Math.max(saved.y, area.y)
-      return overlapX >= 100 && overlapY >= 80
-    })
-    return visible ? saved : null
+      if (overlapX < 100 || overlapY < 80) continue
+      // A drag while result bubbles were open can leave a saved Y negative.
+      // Restoring with the compact height would then hide the top of the dock.
+      return {
+        x: Math.max(area.x, Math.min(saved.x, area.x + area.width - BASE_WIDTH)),
+        y: Math.max(area.y, Math.min(saved.y, area.y + area.height - BASE_HEIGHT)),
+      }
+    }
+    return null
   } catch (_error) {
     return null
   }
@@ -241,6 +248,23 @@ function refreshClickThrough() {
   setClickThrough(!interactive)
 }
 
+function pinDockWidth(context) {
+  if (!win || win.isDestroyed()) return null
+  let bounds = win.getBounds()
+  // Windows can report 433 DIP for the 540 physical px window at 125%; that
+  // one-DIP rounding is not drift. Real drift was 488 / 596 DIP.
+  if (Math.abs(bounds.width - BASE_WIDTH) <= 1) return bounds
+  log(`${context}: correcting window width ${bounds.width} -> ${BASE_WIDTH}`)
+  win.setBounds({
+    x: bounds.x,
+    y: bounds.y,
+    width: BASE_WIDTH,
+    height: bounds.height,
+  }, false)
+  bounds = win.getBounds()
+  return bounds
+}
+
 function updateRegions(message) {
   const next = []
   if (Array.isArray(message.rects)) {
@@ -264,8 +288,9 @@ function resizeWindow(desiredHeight) {
   const availableAboveBottom = bottom - workArea.y
   if (availableAboveBottom >= BASE_HEIGHT) target = Math.min(target, availableAboveBottom)
   if (target < BASE_HEIGHT) target = BASE_HEIGHT
-  if (target === bounds.height && bounds.width === BASE_WIDTH) return
-  if (bounds.width !== BASE_WIDTH) {
+  const widthOk = Math.abs(bounds.width - BASE_WIDTH) <= 1
+  if (target === bounds.height && widthOk) return
+  if (!widthOk) {
     log(`resize: correcting window width ${bounds.width} -> ${BASE_WIDTH}`)
   }
   win.setBounds({ x: bounds.x, y: bottom - target, width: BASE_WIDTH, height: target }, false)
@@ -276,7 +301,8 @@ function beginDrag() {
   if (isDragging || !win || win.isDestroyed()) return
   isDragging = true
   dragStartCursor = screen.getCursorScreenPoint()
-  dragStartBounds = win.getBounds()
+  dragStartBounds = pinDockWidth('drag started') || win.getBounds()
+  lastDragTarget = { x: dragStartBounds.x, y: dragStartBounds.y }
   dragTimer = setInterval(tickDrag, 8)
   refreshClickThrough()
   log('drag started')
@@ -285,11 +311,16 @@ function beginDrag() {
 function tickDrag() {
   if (!isDragging || !win || win.isDestroyed()) return
   const cursor = screen.getCursorScreenPoint()
-  win.setPosition(
-    dragStartBounds.x + cursor.x - dragStartCursor.x,
-    dragStartBounds.y + cursor.y - dragStartCursor.y,
-    false,
-  )
+  const x = dragStartBounds.x + cursor.x - dragStartCursor.x
+  const y = dragStartBounds.y + cursor.y - dragStartCursor.y
+  // Do not touch the native window while the cursor is stationary: repeated
+  // identical setPosition calls at 125% DPI made Electron grow the width.
+  if (lastDragTarget && x === lastDragTarget.x && y === lastDragTarget.y) return
+  const current = win.getBounds()
+  // setBounds with the constant dock width also prevents fractional-DPI
+  // setPosition calls from changing the horizontal size while dragging.
+  win.setBounds({ x, y, width: BASE_WIDTH, height: current.height }, false)
+  lastDragTarget = { x, y }
 }
 
 function endDrag() {
@@ -297,6 +328,8 @@ function endDrag() {
   if (dragTimer) clearInterval(dragTimer)
   dragTimer = null
   isDragging = false
+  lastDragTarget = null
+  pinDockWidth('drag ended')
   savePosition()
   refreshClickThrough()
   sendToWeb({ type: 'drag-ended' })
