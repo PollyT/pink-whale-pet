@@ -1,6 +1,6 @@
 {
   "name": "@local/pink-whale-pet",
-  "version": "0.10.1",
+  "version": "0.10.2",
   "private": true,
   "description": "A pink whale-maid desktop companion for DeepSeek Harness on macOS and Windows, with reply bubbles and live session states.",
   "type": "module",

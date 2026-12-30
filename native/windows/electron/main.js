@@ -166,6 +166,10 @@ function createWindow() {
     },
   })
   win.setAlwaysOnTop(true, 'floating')
+  // Keep the dock at its designed width. Only result bubbles may grow the
+  // height upward; the width must never drift with repeated setBounds calls.
+  win.setMinimumSize(BASE_WIDTH, BASE_HEIGHT)
+  win.setMaximumSize(BASE_WIDTH, MAX_HEIGHT)
   win.setMenuBarVisibility(false)
   win.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true })
   try {
@@ -260,8 +264,11 @@ function resizeWindow(desiredHeight) {
   const availableAboveBottom = bottom - workArea.y
   if (availableAboveBottom >= BASE_HEIGHT) target = Math.min(target, availableAboveBottom)
   if (target < BASE_HEIGHT) target = BASE_HEIGHT
-  if (target === bounds.height) return
-  win.setBounds({ x: bounds.x, y: bottom - target, width: bounds.width, height: target }, false)
+  if (target === bounds.height && bounds.width === BASE_WIDTH) return
+  if (bounds.width !== BASE_WIDTH) {
+    log(`resize: correcting window width ${bounds.width} -> ${BASE_WIDTH}`)
+  }
+  win.setBounds({ x: bounds.x, y: bottom - target, width: BASE_WIDTH, height: target }, false)
   refreshClickThrough()
 }
 

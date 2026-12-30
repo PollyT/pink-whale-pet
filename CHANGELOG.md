@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.2 — 2026-12-31
+
+- Fixed the Windows Electron helper slowly growing wider after repeated result-bubble resizes. `resizeWindow` reused `win.getBounds().width` on every height change; at 125% display scaling that width drifted from the designed 432 DIP until the live window reached about 560 DIP (700 physical px), leaving the left thought bubbles and right icon rail far from the centered pet.
+- The helper now pins its width to 432 DIP with minimum / maximum width constraints and always passes the constant `BASE_WIDTH` (never the measured width) when resizing the result-bubble height. A correction is logged when an older wide window is resized back.
+- The compact layout itself is unchanged: left bubbles x=6–140, pet centered, right controls `right:66px`; at 432×270 the intended gaps remain 6–9 px on the left and about 10–14 px on the right for the normal poses.
+- Verified on the live Windows 10 x64 desktop after reloading: the window returned to 540×338 physical px (432×270 at 125% scaling), with the bubbles beside the character and the icon rail close on the right.
+
 ## 0.10.1 — 2026-12-31
 
 - Result bubbles no longer expire after 60 seconds. A completion, failure or waiting-for-you bubble now stays on the desktop until you clear it with the small broom button; expanding it for a reply or waiting for a reply result no longer involves a countdown.
