@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Pink Whale Pet",
+    "description": "A pink-haired, pink-themed whale-maid desktop companion for DSH Desktop on macOS and Windows. The compact dock is just 432 × 270: the three most recent sessions on the left are three independent pixel-art manga thought bubbles with blocky pixel tails and a few pixel hearts and bows around their edges, a small state tag sits above the character (陪着你呀, 正在忙呀, 做好啦！ and so on), three pixel-art circular icon buttons sit close to the character on the right: a speech bubble with a plus for a new conversation, a window with an outward arrow for returning to the full DSH window, and a little broom for clearing result bubbles, and a tiny pink × at the character’s upper right closes the pet for this run. The speech-bubble plus opens a composer for the current project; the first message creates a session in that project. A result bubble pops above the pet only when a session completes, fails, or needs your confirmation, and stays there until you click the little broom to dismiss it manually; click it to reply. Clicking a session's thought bubble, or the open arrow on a result bubble, switches DSH to that exact session. Drag the character across attached displays to move the window. Messages are sent to DSH only when you write one and press send.",
+    "detail": "docs/DETAIL.md"
+  }
+}

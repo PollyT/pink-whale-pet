@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DSH 粉粉鱼</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <section id="resultZone" class="result-zone" hidden aria-live="polite" aria-label="新的会话结果">
+      <div id="bubblesInner" class="bubbles-inner"></div>
+    </section>
+
+    <section id="core" class="core" aria-label="粉粉鱼桌宠">
+      <aside id="sessionList" class="session-list" hidden aria-label="最近的会话">
+        <div id="sessionRows" class="session-rows"></div>
+      </aside>
+
+      <div id="petStatus" class="pet-status" data-state="idle" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="petStatusText">陪着你呀</span>
+      </div>
+
+      <section id="petStage" class="pet-stage" aria-label="粉发大肥鱼美少女">
+        <div class="pet-glow" aria-hidden="true"></div>
+        <div id="petFx" class="pet-fx" aria-hidden="true"></div>
+        <img id="petImage" class="pet-image" src="assets/pet/idle.webp" alt="粉发大肥鱼美少女" draggable="false">
+        <div id="petHit" class="pet-hit" data-hit="true" title="按住拖动粉粉鱼"></div>
+      </section>
+
+      <aside class="side-controls" aria-label="桌宠操作">
+        <div class="brand-badge" aria-label="DSH 粉粉鱼">
+          <img class="brand-avatar" src="assets/avatar.png" alt="" draggable="false">
+          <span>粉粉鱼</span>
+        </div>
+        <button id="newChatBtn" class="side-btn side-btn-primary" type="button" data-hit="true" title="在当前项目里新建一个对话" aria-label="在当前项目里新建一个对话">
+          <svg class="side-btn-icon" viewBox="0 0 20 20" fill="none" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+            <path d="M4 3h12v1h-12zM2 4h15v1h-15zM1 5h17v1h-17zM1 6h17v1h-17zM1 7h17v1h-17zM1 8h17v1h-17zM1 9h17v1h-17zM1 10h17v1h-17zM1 11h17v1h-17zM1 12h17v1h-17zM2 13h15v1h-15zM4 14h12v1h-12zM4 15h5v1h-5zM4 16h4v1h-4zM4 17h2v1h-2z" fill="currentColor" fill-opacity=".15"/>
+            <path d="M17 0h1v1h-1zM16 1h3v1h-3zM17 2h1v1h-1zM4 3h12v1h-12zM17 3h1v1h-1zM2 4h15v1h-15zM1 5h3v1h-3zM16 5h2v1h-2zM1 6h2v1h-2zM8 6h2v1h-2zM16 6h2v1h-2zM1 7h2v1h-2zM8 7h2v1h-2zM16 7h2v1h-2zM1 8h2v1h-2zM5 8h9v1h-9zM16 8h2v1h-2zM1 9h2v1h-2zM5 9h9v1h-9zM16 9h2v1h-2zM1 10h2v1h-2zM8 10h2v1h-2zM16 10h2v1h-2zM1 11h2v1h-2zM8 11h2v1h-2zM16 11h2v1h-2zM1 12h3v1h-3zM16 12h2v1h-2zM2 13h3v1h-3zM9 13h8v1h-8zM4 14h2v1h-2zM8 14h8v1h-8zM4 15h5v1h-5zM4 16h4v1h-4zM4 17h2v1h-2z" fill="currentColor"/>
+          </svg>
+        </button>
+        <button id="openDshTop" class="side-btn side-btn-ghost side-btn-back" type="button" data-hit="true" title="切回 DeepSeek Harness 完整界面" aria-label="切回 DeepSeek Harness 完整界面">
+          <svg class="side-btn-icon" viewBox="0 0 20 20" fill="none" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+            <path d="M3 4h9v1h-9zM3 5h9v1h-9zM3 6h9v1h-9zM3 7h9v1h-9zM3 8h9v1h-9zM3 9h9v1h-9zM3 10h9v1h-9zM3 11h9v1h-9zM3 12h9v1h-9zM3 13h9v1h-9zM3 14h9v1h-9z" fill="currentColor" fill-opacity=".07"/>
+            <path d="M4 2h8v1h-8zM2 3h11v1h-11zM1 4h2v1h-2zM1 5h2v1h-2zM1 6h2v1h-2zM1 7h2v1h-2zM14 7h2v1h-2zM1 8h2v1h-2zM15 8h2v1h-2zM1 9h2v1h-2zM6 9h13v1h-13zM1 10h2v1h-2zM6 10h13v1h-13zM1 11h2v1h-2zM15 11h2v1h-2zM1 12h2v1h-2zM14 12h2v1h-2zM1 13h2v1h-2zM1 14h2v1h-2zM1 15h12v1h-12zM4 16h8v1h-8z" fill="currentColor"/>
+          </svg>
+        </button>
+        <button id="dismissBubbles" class="side-btn side-btn-ghost" type="button" data-hit="true" title="清空正在显示的结果泡泡" aria-label="清空正在显示的结果泡泡" disabled>
+          <svg class="side-btn-icon" viewBox="0 0 20 20" fill="none" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+            <path d="M4 0h1v1h-1zM4 1h1v1h-1zM3 2h3v1h-3zM17 2h2v1h-2zM4 3h1v1h-1zM16 3h2v1h-2zM4 4h1v1h-1zM15 4h2v1h-2zM14 5h2v1h-2zM13 6h2v1h-2zM12 7h2v1h-2zM7 8h3v1h-3zM11 8h2v1h-2zM6 9h6v1h-6zM5 10h7v1h-7zM3 11h10v1h-10zM2 12h4v1h-4zM7 12h5v1h-5zM2 13h3v1h-3zM6 13h5v1h-5zM3 14h1v1h-1zM5 14h5v1h-5zM4 15h3v1h-3zM8 15h2v1h-2zM5 16h1v1h-1zM7 16h2v1h-2zM6 17h2v1h-2zM7 18h1v1h-1z" fill="currentColor"/>
+          </svg>
+        </button>
+      </aside>
+      <button id="closePet" class="pet-exit" type="button" data-hit="true" title="退出粉粉鱼（可在插件页重新打开）" aria-label="退出粉粉鱼">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M4.6 4.6l6.8 6.8M11.4 4.6l-6.8 6.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

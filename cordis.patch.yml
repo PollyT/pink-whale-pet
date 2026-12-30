@@ -1,0 +1,3 @@
+- insert:
+    - id: pink-whale-pet
+      name: '@local/pink-whale-pet'

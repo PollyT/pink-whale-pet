@@ -1,0 +1,54 @@
+{
+  "name": "@local/pink-whale-pet",
+  "version": "0.10.1",
+  "private": true,
+  "description": "A pink whale-maid desktop companion for DeepSeek Harness on macOS and Windows, with reply bubbles and live session states.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.png"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "runtime",
+    "web",
+    "native",
+    "scripts",
+    "locale/*.json",
+    "docs",
+    "icon.png",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "ASSET_LICENSE.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": "^0.4.0-rc.1"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "desktop-pet",
+    "macos",
+    "windows"
+  ],
+  "license": "MIT"
+}

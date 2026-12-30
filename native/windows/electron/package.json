@@ -1,0 +1,7 @@
+{
+  "name": "pink-whale-pet-helper",
+  "version": "0.10.0",
+  "private": true,
+  "description": "Windows transparent-window helper for the Pink Whale Pet",
+  "main": "main.js"
+}

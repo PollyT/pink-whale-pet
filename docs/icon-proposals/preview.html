@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>粉粉鱼 · 三枚图标按钮提案</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      width: 1360px;
+      height: 900px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(255, 255, 255, .96) 0, rgba(255, 255, 255, 0) 34%),
+        radial-gradient(circle at 94% 96%, rgba(255, 210, 230, .7) 0, rgba(255, 210, 230, 0) 38%),
+        linear-gradient(135deg, #fffafd 0%, #fff0f7 46%, #ffe5f1 100%);
+      color: #592d47;
+      font-family: "SF Pro Rounded", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    }
+    .sparkle-a, .sparkle-b {
+      position: absolute;
+      pointer-events: none;
+      color: #f4a7c6;
+    }
+    .sparkle-a { top: 72px; right: 96px; font-size: 48px; transform: rotate(12deg); opacity: .7; }
+    .sparkle-b { top: 250px; right: 162px; font-size: 24px; opacity: .45; }
+    .page {
+      position: relative;
+      width: 1360px;
+      height: 900px;
+      padding: 58px 68px 38px;
+    }
+    header {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      height: 144px;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #b06b8e;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .22em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .eyebrow .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ed78aa;
+      box-shadow: 0 0 0 4px rgba(237, 120, 170, .13);
+    }
+    h1 {
+      margin: 14px 0 9px;
+      color: #55273f;
+      font-size: 50px;
+      font-weight: 750;
+      letter-spacing: -.045em;
+      line-height: 1.08;
+    }
+    .subtitle {
+      margin: 0;
+      max-width: 780px;
+      color: #96627f;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.65;
+    }
+    .subtitle strong { color: #7e4262; font-weight: 700; }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 4px;
+      padding: 9px 16px 9px 9px;
+      border: 1px solid rgba(242, 176, 207, .74);
+      border-radius: 999px;
+      background: rgba(255, 251, 253, .72);
+      box-shadow: 0 12px 30px rgba(192, 100, 143, .1);
+      color: #8c5270;
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: .02em;
+      white-space: nowrap;
+    }
+    .header-right img {
+      width: 42px;
+      height: 42px;
+      border: 2px solid rgba(255, 255, 255, .95);
+      border-radius: 50%;
+      background: #ffdce9;
+      box-shadow: 0 3px 10px rgba(209, 117, 157, .2);
+      object-fit: cover;
+      object-position: 50% 32%;
+    }
+    .header-right small {
+      display: block;
+      margin-top: 2px;
+      color: #b18399;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .12em;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      height: 552px;
+    }
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 25px 27px 21px;
+      overflow: hidden;
+      border: 1px solid rgba(242, 178, 207, .64);
+      border-radius: 30px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, .93) 0%, rgba(255, 247, 251, .84) 100%);
+      box-shadow: 0 26px 54px rgba(183, 91, 136, .1), inset 0 1px 0 rgba(255, 255, 255, .96);
+    }
+    .card::before {
+      position: absolute;
+      top: 0;
+      left: 28px;
+      width: 62px;
+      height: 3px;
+      border-radius: 0 0 99px 99px;
+      background: linear-gradient(90deg, #f39ac2, #e4699f);
+      content: "";
+      opacity: .8;
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 24px;
+    }
+    .number {
+      color: #c087a2;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+    .mini-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border: 1px solid rgba(240, 184, 211, .58);
+      border-radius: 999px;
+      background: rgba(255, 249, 252, .7);
+      color: #af7a95;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .mini-tag::before {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #eba0be;
+      content: "";
+    }
+    .stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 234px;
+      margin: 1px -2px 0;
+    }
+    .halo {
+      position: absolute;
+      width: 224px;
+      height: 224px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 219, 235, .78) 0%, rgba(255, 227, 240, .48) 37%, rgba(255, 232, 243, 0) 70%);
+    }
+    .halo::before,
+    .halo::after {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(241, 174, 205, .28);
+      content: "";
+    }
+    .halo::before { inset: 20px; }
+    .halo::after { inset: 44px; opacity: .7; }
+    .big-button {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 138px;
+      height: 138px;
+      border-radius: 50%;
+    }
+    .big-button.primary {
+      border: 1px solid rgba(255, 255, 255, .62);
+      background:
+        radial-gradient(circle at 31% 21%, rgba(255, 255, 255, .44) 0, rgba(255, 255, 255, 0) 35%),
+        linear-gradient(145deg, #f997c6 0%, #ea6ca4 62%, #e35a98 100%);
+      box-shadow: 0 24px 38px rgba(215, 82, 143, .28), 0 3px 7px rgba(206, 78, 139, .18), inset 0 2px 0 rgba(255, 255, 255, .36);
+      color: #fff;
+    }
+    .big-button.ghost {
+      border: 1.5px solid rgba(240, 170, 205, .86);
+      background:
+        radial-gradient(circle at 32% 22%, #fff 0, rgba(255, 255, 255, .72) 38%, rgba(255, 242, 249, .76) 100%);
+      box-shadow: 0 22px 36px rgba(195, 105, 148, .15), inset 0 1px 0 rgba(255, 255, 255, .98);
+      color: #9d5576;
+    }
+    .glyph {
+      display: block;
+      width: 80px;
+      height: 80px;
+      background: currentColor;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      mask-size: contain;
+    }
+    .ico-new {
+      -webkit-mask-image: url("new.svg");
+      mask-image: url("new.svg");
+    }
+    .ico-back {
+      -webkit-mask-image: url("back.svg");
+      mask-image: url("back.svg");
+    }
+    .ico-clear {
+      -webkit-mask-image: url("clear.svg");
+      mask-image: url("clear.svg");
+    }
+    .stage-note {
+      position: absolute;
+      right: 6px;
+      bottom: 19px;
+      color: #c28ca5;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+    }
+    h2 {
+      margin: 0;
+      color: #572a42;
+      font-size: 26px;
+      font-weight: 750;
+      letter-spacing: -.03em;
+      line-height: 1.2;
+    }
+    .en {
+      margin-top: 7px;
+      color: #b17894;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+    .desc {
+      min-height: 68px;
+      margin: 14px 0 0;
+      color: #80556d;
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.65;
+    }
+    .hint {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 4px;
+      padding: 8px 10px;
+      border: 1px solid rgba(239, 185, 212, .55);
+      border-radius: 9px;
+      background: rgba(255, 250, 252, .76);
+      color: #9a657f;
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .hint::before {
+      flex: none;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #ed8bb6;
+      content: "";
+    }
+    .hint span { color: #bd8ca4; font-weight: 600; }
+    .actual {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid rgba(243, 191, 215, .48);
+    }
+    .mini-button {
+      display: flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+    }
+    .mini-button.primary {
+      border: 1px solid rgba(255, 255, 255, .6);
+      background: linear-gradient(145deg, #f79bc7, #e65c9d);
+      box-shadow: 0 4px 10px rgba(213, 85, 143, .25);
+      color: #fff;
+    }
+    .mini-button.ghost {
+      border: 1px solid rgba(239, 172, 204, .86);
+      background: rgba(255, 252, 254, .9);
+      box-shadow: 0 3px 8px rgba(200, 112, 153, .12);
+      color: #9d5576;
+    }
+    .mini-button .glyph {
+      width: 20px;
+      height: 20px;
+    }
+    .actual-copy {
+      color: #9c6c84;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .actual-copy strong { color: #755069; font-weight: 750; }
+    .actual-copy small { display: block; margin-top: 1px; color: #ba8da3; font-size: 9.5px; font-weight: 600; }
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      margin-top: 26px;
+      padding: 0 4px;
+      color: #9e6e86;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    footer strong { color: #7f4d69; font-weight: 700; }
+    .footer-right {
+      color: #b58aa0;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .rules {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .rules i {
+      display: inline-block;
+      width: 34px;
+      height: 1px;
+      background: rgba(218, 141, 174, .5);
+    }
+  </style>
+</head>
+<body>
+  <span class="sparkle-a">✦</span>
+  <span class="sparkle-b">✧</span>
+  <div class="page">
+    <header>
+      <div>
+        <div class="eyebrow"><span class="dot"></span>Pink Whale · Icon Study</div>
+        <h1>三枚图标按钮</h1>
+        <p class="subtitle"><strong>New · Back · Clear</strong> 收成像素图案；沿用粉白玻璃圆钮、方块像素边，再加一点漫画泡泡与小动作。</p>
+      </div>
+      <div class="header-right">
+        <img src="../../web/assets/avatar.png" alt="">
+        <div>粉粉鱼 · 图标按钮<small>像素版 · 0.9.1</small></div>
+      </div>
+    </header>
+
+    <section class="cards">
+      <article class="card">
+        <div class="card-top">
+          <span class="number">01 / 03</span>
+          <span class="mini-tag">Primary</span>
+        </div>
+        <div class="stage">
+          <div class="halo"></div>
+          <div class="big-button primary"><span class="glyph ico-new" role="img" aria-label="New"></span></div>
+          <span class="stage-note">enlarged view</span>
+        </div>
+        <h2>新建对话</h2>
+        <div class="en">New conversation</div>
+        <p class="desc">像素对话泡泡里放一个方块加号，右上角留像素小闪光；和左边的像素思考泡泡呼应，主按钮仍是粉色的。</p>
+        <div class="hint"><span>悬停提示</span> 在当前项目里新建一个对话</div>
+        <div class="actual">
+          <div class="mini-button primary"><span class="glyph ico-new"></span></div>
+          <div class="actual-copy"><strong>20 px</strong> 图标 / 32 px 圆钮<small>实际大小示意</small></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="number">02 / 03</span>
+          <span class="mini-tag">Back</span>
+        </div>
+        <div class="stage">
+          <div class="halo"></div>
+          <div class="big-button ghost"><span class="glyph ico-back" role="img" aria-label="Back to DSH"></span></div>
+          <span class="stage-note">enlarged view</span>
+        </div>
+        <h2>回到 DSH</h2>
+        <div class="en">Back to the full window</div>
+        <p class="desc">像素小窗口在右边打开，方块箭头穿出去；比单独一个箭头更像「从桌宠回到完整 DSH」。</p>
+        <div class="hint"><span>悬停提示</span> 切回 DeepSeek Harness 完整界面</div>
+        <div class="actual">
+          <div class="mini-button ghost"><span class="glyph ico-back"></span></div>
+          <div class="actual-copy"><strong>20 px</strong> 图标 / 32 px 圆钮<small>实际大小示意</small></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="number">03 / 03</span>
+          <span class="mini-tag">Clear</span>
+        </div>
+        <div class="stage">
+          <div class="halo"></div>
+          <div class="big-button ghost"><span class="glyph ico-clear" role="img" aria-label="Clear bubbles"></span></div>
+          <span class="stage-note">enlarged view</span>
+        </div>
+        <h2>清空结果泡泡</h2>
+        <div class="en">Clear the result bubbles</div>
+        <p class="desc">像素小女仆扫帚配一颗像素小闪光，把当前结果泡泡扫走；禁用时沿用现在的淡淡透明，不抢注意力。</p>
+        <div class="hint"><span>悬停提示</span> 清空正在显示的结果泡泡</div>
+        <div class="actual">
+          <div class="mini-button ghost"><span class="glyph ico-clear"></span></div>
+          <div class="actual-copy"><strong>20 px</strong> 图标 / 32 px 圆钮<small>实际大小示意</small></div>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <div class="rules">
+        <strong>同一条描边规则</strong>
+        <i></i>
+        <span>方块像素 · 20 × 20 网格 · 图标在 20 px 下辨认</span>
+      </div>
+      <div class="footer-right">Icons only · Pixel redraw 0.9.1</div>
+    </footer>
+  </div>
+</body>
+</html>

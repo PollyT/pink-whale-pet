@@ -1,0 +1,19 @@
+# Dependencies and local helper runtimes
+node_modules/
+runtime/win-x64/
+native/windows/electron/node_modules/
+
+# Local test / debug output
+*.log
+.env
+.env.*
+.pink-whale-test/
+__pycache__/
+*.pyc
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
